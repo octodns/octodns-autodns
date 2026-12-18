@@ -32,12 +32,22 @@ octodns-autodns==0.0.1
 
 ### Configuration
 
+Authentication with Username and Password:
 ```yaml
 providers:
   autodns:
     class: octodns_autodns.AutoDNSProvider
     username: env/username
     password: env/password
+    context: 4
+```
+
+Authentication with API Key:
+```yaml
+providers:
+  autodns:
+    class: octodns_autodns.AutoDNSProvider
+    api_key: env/api_key
     context: 4
 ```
 

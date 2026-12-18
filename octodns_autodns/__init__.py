@@ -100,10 +100,11 @@ class AutoDNSProvider(BaseProvider):
     def __init__(
         self,
         id,
-        username,
-        password,
         context,
         *args,
+        username=None,
+        password=None,
+        api_key=None,
         system_name_servers=(
             "a.ns14.net",
             "b.ns14.net",
@@ -114,9 +115,10 @@ class AutoDNSProvider(BaseProvider):
     ):
         self.log = getLogger(f'AutoDNSProvider[{id}]')
         self.log.debug(
-            "__init__: username=%s, password=%s, context=%s, system_name_servers=%s",
+            "__init__: username=%s, password=%s, api_key=%s, context=%s, system_name_servers=%s",
             username,
             password,
+            api_key,
             context,
             system_name_servers,
         )
@@ -127,7 +129,11 @@ class AutoDNSProvider(BaseProvider):
 
         sess = Session()
         sess.headers.update({"X-Domainrobot-Context": str(context)})
-        sess.auth = HTTPBasicAuth(username, password)
+
+        if api_key is not None:
+            sess.headers.update({"X-Domainrobot-Api-Key": api_key})
+        else:
+            sess.auth = HTTPBasicAuth(username, password)
 
         self.client = AutoDNSClient(sess, system_name_servers[0])
 

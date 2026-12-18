@@ -17,7 +17,7 @@ This repository contains the AutoDNS provider for octoDNS. It enables planning, 
 
 - **Provider Class**: [AutoDNSProvider](file:///home/ross/octodns/octodns-autodns/octodns_autodns/__init__.py#L90-L336) (defined in [octodns_autodns/__init__.py](file:///home/ross/octodns/octodns-autodns/octodns_autodns/__init__.py)). This is the primary provider class mapping records and executing updates via stream modifications.
 - **Client Class**: [AutoDNSClient](file:///home/ross/octodns/octodns-autodns/octodns_autodns/__init__.py#L44-L88) manages HTTP communication with the AutoDNS API v1 (`https://api.autodns.com/v1`).
-- **Authentication**: Authenticates using Basic Authentication headers (username/password) via the `username`, `password`, and `context` properties.
+- **Authentication**: Authenticates using Basic Authentication headers (username/password) via the `username`, `password` (or alternative with `api_key`) and `context` properties.
 
 ### Key Workflows & Features
 
