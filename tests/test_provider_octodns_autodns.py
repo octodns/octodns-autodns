@@ -25,7 +25,9 @@ class TestAutoDNSProvider(TestCase):
     source.populate(expected)
 
     def test_populate(self):
-        provider = AutoDNSProvider("test", "username", "password", 4)
+        provider = AutoDNSProvider(
+            "test", username="username", password="password", context=4
+        )
 
         # Bad auth
         with requests_mock() as mock:
@@ -98,7 +100,9 @@ class TestAutoDNSProvider(TestCase):
             self.assertEqual(0, len(changes))
 
     def test_apply(self):
-        provider = AutoDNSProvider("test", "username", "password", 4)
+        provider = AutoDNSProvider(
+            "test", username="username", password="password", context=4
+        )
 
         resp = Mock()
         resp.json = Mock()
@@ -409,7 +413,7 @@ class TestAutoDNSProvider(TestCase):
 
         provider.client._do.reset_mock()
 
-        provider = AutoDNSProvider("test", "username", "password", 4)
+        provider = AutoDNSProvider("test", api_key="prod_xxx", context=4)
         resp = Mock()
         resp.json = Mock()
         provider.client._do = Mock(return_value=resp)
